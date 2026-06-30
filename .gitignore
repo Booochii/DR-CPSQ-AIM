@@ -1,0 +1,44 @@
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local logs and temporary folders
+logs/
+.agents/
+_archive_unused_*/
+_review_download_*/
+_vcs_disabled_*/
+
+# Datasets are distributed separately
+data/
+4cm/
+
+# COMSOL / mesh / generated heavy artifacts
+*.mph
+*.mphbin
+*.mph.lock
+*.bdf
+*.stl
+*.obj
+*.blend
+
+# Training checkpoints and derived model outputs
+checkpoints/
+checkpoints_robust/
+outputs/
+outputs_v2/
+
+# Large derived arrays and transfer archives
+*.npz
+*.tgz
+*.tar.gz
+*.zip
+
+# Local reference papers and scratch notes
+reference/
+ssh_debug_latest.txt
+
+# Office/editor scratch
+~$*
+*.tmp
