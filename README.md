@@ -1,45 +1,65 @@
 # DR-CPSQ-AIM
 
-Domain-Randomized Cross-Panel Source-Query Acoustic Inverse Model for
-three-dimensional localization of lung crackle-like acoustic sources from a
-dual-planar sensor vest.
+**Language:** English | [中文](README.zh-CN.md)
 
-## Overview
+Domain-Randomized Cross-Panel Source-Query Acoustic Inverse Model
+(**DR-CPSQ-AIM**) for simulation-based three-dimensional localization of
+lung crackle-like acoustic sources using a dual-planar acoustic sensor vest.
 
-This repository contains the code developed for a simulation-based acoustic
-inverse localization study. COMSOL frequency-domain exports are converted into
-front/back sensor feature matrices, then used to train neural inverse models for
-single-source and dual-source localization inside a 3D lung volume.
+This repository currently releases the **code only**. COMSOL exports,
+processed datasets, checkpoints, and generated paper figures are distributed
+separately because they are large and partially derived from simulation
+workflows.
 
-The final model family uses:
+## Model Overview
 
-- dual-planar sensing with 24 anterior and 24 posterior virtual sensors;
-- seven per-sensor input features: sensor coordinates plus complex pressure
-  features;
-- shared-weight front/back panel convolutional encoders;
-- explicit cross-panel attention;
-- permutation-invariant source-query decoding;
-- multi-frequency-fusion prediction;
-- optional domain randomization for source and sensor perturbations.
+The model estimates one or two intrapulmonary acoustic source locations from
+multi-frequency complex pressure responses measured by 48 virtual body-surface
+sensors. Each frequency sample is represented as a `48 x 7` sensor-feature
+matrix containing sensor coordinates and complex acoustic response features.
+
+![DR-CPSQ-AIM architecture](docs/figures/model_architecture.png)
+
+The final frequency-domain model includes three key components:
+
+- **Explicit cross-panel encoding (ECP):** front and back sensor panels are
+  encoded with shared convolutional weights and aligned through bidirectional
+  cross-panel attention.
+- **Source-query decoding:** learnable source queries attend to the acoustic
+  memory and predict unordered single-source or dual-source coordinates.
+- **Multi-frequency-fusion prediction:** frequency-wise predictions are
+  aggregated into a scene-level localization result.
+
+### Explicit Cross-Panel Encoding
+
+![Explicit cross-panel encoding](docs/figures/ecp.png)
+
+The ECP module preserves the geometry of the dual-planar vest instead of simply
+flattening all sensors. It learns front-to-back and back-to-front acoustic
+correspondences before forming a 48-token acoustic memory.
+
+### Source-Query Prediction
+
+![Source-query prediction](docs/figures/source_query.png)
+
+The source-query decoder avoids a fixed ordering assumption for dual-source
+localization. During training, Hungarian matching is used to associate predicted
+queries with ground-truth source coordinates.
 
 ## Repository Layout
 
 ```text
-dataset/        Data loaders for single-source and dual-source CSV tables
+dataset/        Data loaders for clean single-source and dual-source tables
 network/        Neural inverse model definitions
-training/       Training, evaluation, ablation, and robustness scripts
+training/       Training, ablation, robustness, and evaluation scripts
 utils/          COMSOL export processing and figure-generation utilities
 visualization/  Earlier visualization and analysis scripts
+docs/figures/   Lightweight README figures
 ```
-
-Generated outputs, checkpoints, COMSOL meshes, and datasets are intentionally
-not tracked in Git. The dataset will be released separately and should be placed
-under `data/` or `4cm/` using the paths documented in
-`DOMAIN_RANDOMIZATION_RUNBOOK.md`.
 
 ## Environment
 
-Python 3.10+ is recommended. Install the core dependencies with:
+Python 3.10+ is recommended.
 
 ```bash
 pip install -r requirements.txt
@@ -51,7 +71,7 @@ machine before installing the remaining packages.
 ## Typical Workflow
 
 1. Export COMSOL probe tables for single-source and dual-source sweeps.
-2. Process the raw COMSOL CSV files into clean training tables, for example:
+2. Process raw COMSOL CSV files into clean learning tables:
 
 ```bash
 python utils/process_4cm_inlung_exports.py
@@ -77,12 +97,17 @@ export DR_EVAL_REPEATS=10
 python training/eval_domain_randomization.py
 ```
 
-See `DOMAIN_RANDOMIZATION_RUNBOOK.md` for detailed run commands and expected
-outputs.
+See [DOMAIN_RANDOMIZATION_RUNBOOK.md](DOMAIN_RANDOMIZATION_RUNBOOK.md) for the
+detailed experiment protocol.
 
 ## Data Availability
 
-The simulation data are not included in this code repository because some files
-are large and derived from COMSOL export workflows. A separate dataset archive
-can be linked here once released.
+The simulation dataset is not included in this Git repository. Once released,
+the dataset link should be placed here, and the downloaded files should be
+arranged under `data/` or `4cm/` according to the runbook.
+
+## Citation
+
+This repository is under active manuscript preparation. Citation information
+will be added after the paper or dataset record is released.
 
