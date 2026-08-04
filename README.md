@@ -6,10 +6,10 @@ Domain-Randomized Cross-Panel Source-Query Acoustic Inverse Model
 (**DR-CPSQ-AIM**) for simulation-based three-dimensional localization of
 lung crackle-like acoustic sources using a dual-planar acoustic sensor vest.
 
-This repository currently releases the **code only**. COMSOL exports,
-processed datasets, checkpoints, and generated paper figures are distributed
-separately because they are large and partially derived from simulation
-workflows.
+This repository releases the model code. The processed simulation dataset is
+published separately as **DR-SLCL v1.0** so that code and data can be versioned
+and cited independently. Checkpoints and full COMSOL project files are not
+included in the dataset release.
 
 ## Model Overview
 
@@ -102,12 +102,18 @@ detailed experiment protocol.
 
 ## Data Availability
 
-The simulation dataset is not included in this Git repository. Once released,
-the dataset link should be placed here, and the downloaded files should be
-arranged under `data/` or `4cm/` according to the runbook.
+The data are released as **DR-SLCL: DR-CPSQ-AIM Simulated Lung Crackle
+Localization Dataset** under CC BY 4.0.
+
+- [Dataset release and documentation](https://github.com/Booochii/DR-CPSQ-AIM/releases/tag/dataset-v1.0)
+- [Direct download: DR-SLCL v1.0](https://github.com/Booochii/DR-CPSQ-AIM/releases/download/dataset-v1.0/DR-SLCL-v1.0.zip)
+
+DR-SLCL v1.0 contains processed complex-pressure tables for 97 single-source
+scenes, 52 dual-source scenes, and 8 independent single-source test scenes.
+Each scene contains responses from 48 sensors at nine frequencies. The archive
+includes a data dictionary and SHA-256 checksums.
 
 ## Citation
 
 This repository is under active manuscript preparation. Citation information
 will be added after the paper or dataset record is released.
-
